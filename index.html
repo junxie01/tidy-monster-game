@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>整理小怪兽</title>
+<meta name="description" content="完成真实房间里的家务，让小屋变干净，养大你的小怪兽。">
+<meta name="theme-color" content="#FFF6E9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="整理小怪兽">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>整理小怪兽</h1>
+      <p id="brandSub">房间越干净，团团越漂亮</p>
+    </div>
+    <div class="top-chips">
+      <div class="chip star-chip" id="starChip" title="星星">⭐<b id="starCount">0</b></div>
+      <div class="chip streak-chip" id="streakChip" title="连续全部完成的天数">🔥<b id="streakCount">0</b></div>
+      <button class="icon-btn" id="btnSettings" aria-label="家长中心">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 小屋 -->
+    <section id="view-home" class="view active">
+      <div class="room-card">
+        <div class="room-stage" id="roomStage">
+          <svg id="roomSvg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-label="我的房间">
+            <defs>
+              <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9FD8FF"/><stop offset="1" stop-color="#DDF3FF"/>
+              </linearGradient>
+              <pattern id="dotsP" width="18" height="18" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="1.4" fill="#F6E2C8"/>
+              </pattern>
+            </defs>
+
+            <!-- 墙和地板 -->
+            <rect x="0" y="0" width="400" height="232" fill="#FFF3E0"/>
+            <rect x="0" y="0" width="400" height="232" fill="url(#dotsP)"/>
+            <rect x="0" y="232" width="400" height="68" fill="#EACDA7"/>
+            <rect x="0" y="227" width="400" height="8" fill="#D9B98D"/>
+            <g stroke="#E2C296" stroke-width="1.3" opacity=".75">
+              <line x1="0" y1="258" x2="400" y2="258"/>
+              <line x1="0" y1="280" x2="400" y2="280"/>
+              <line x1="92" y1="232" x2="72" y2="300"/>
+              <line x1="222" y1="232" x2="216" y2="300"/>
+              <line x1="342" y1="232" x2="358" y2="300"/>
+            </g>
+            <ellipse cx="205" cy="277" rx="148" ry="24" fill="#FFD9C7"/>
+            <ellipse cx="205" cy="277" rx="112" ry="16" fill="none" stroke="#FFC2AC" stroke-width="2" opacity=".85"/>
+
+            <!-- 窗户 -->
+            <g>
+              <rect x="250" y="26" width="120" height="96" rx="10" fill="#FFFFFF"/>
+              <rect x="258" y="34" width="104" height="80" rx="6" fill="url(#skyG)"/>
+              <circle cx="340" cy="54" r="12" fill="#FFE070"/>
+              <g fill="#fff" opacity=".95"><ellipse cx="282" cy="72" rx="14" ry="7"/><ellipse cx="292" cy="67" rx="10" ry="6"/></g>
+              <path d="M258 96 h104" stroke="#fff" stroke-width="5"/>
+              <path d="M310 34 v80" stroke="#fff" stroke-width="5"/>
+              <path d="M244 22 q9 40 0 102 l-7 0 l0 -102 z" fill="#FFB3A0"/>
+              <path d="M376 22 q-9 40 0 102 l7 0 l0 -102 z" fill="#FFB3A0"/>
+              <rect x="246" y="120" width="128" height="8" rx="4" fill="#E3C39A"/>
+            </g>
+
+            <!-- 衣柜 -->
+            <g>
+              <rect x="18" y="62" width="84" height="162" rx="7" fill="#C99564"/>
+              <rect x="24" y="70" width="34" height="146" rx="4" fill="#D6A876"/>
+              <rect x="62" y="70" width="34" height="146" rx="4" fill="#D6A876"/>
+              <circle cx="55" cy="146" r="2.6" fill="#7A5334"/><circle cx="65" cy="146" r="2.6" fill="#7A5334"/>
+              <rect x="14" y="54" width="92" height="12" rx="4" fill="#B9865A"/>
+              <g class="zone-clutter" data-zone="wardrobe">
+                <g class="ci" data-min="1"><path d="M104 84 l9 108 l-11 1 l-6 -108 z" fill="#B9865A"/></g>
+                <g class="ci" data-min="2"><path d="M108 96 l9 16 l10 -16 z" fill="#FF9F8F"/></g>
+                <g class="ci" data-min="3"><path d="M116 122 l14 9 l-14 12 z" fill="#9BD3FF"/></g>
+                <g class="ci" data-min="3"><rect x="86" y="212" width="20" height="10" rx="4" fill="#FFE0A6"/></g>
+              </g>
+              <g class="spark" data-zone="wardrobe">
+                <path d="M110 70 l2.6 6.4 l6.4 2.6 l-6.4 2.6 l-2.6 6.4 l-2.6 -6.4 l-6.4 -2.6 l6.4 -2.6 z" fill="#FFE070"/>
+                <path d="M38 48 l1.8 4.4 l4.4 1.8 l-4.4 1.8 l-1.8 4.4 l-1.8 -4.4 l-4.4 -1.8 l4.4 -1.8 z" fill="#FFF2A8"/>
+              </g>
+            </g>
+
+            <!-- 墙上的画和小书架 -->
+            <g>
+              <rect x="118" y="86" width="60" height="46" rx="6" fill="#FFFFFF"/>
+              <rect x="123" y="91" width="50" height="36" rx="3" fill="#CDEBFF"/>
+              <circle cx="162" cy="100" r="5" fill="#FFE070"/>
+              <path d="M123 120 l12 -13 l8 8 l11 -13 l19 18 z" fill="#9BD3A8"/>
+              <rect x="198" y="112" width="46" height="6" rx="3" fill="#C99564"/>
+              <rect x="202" y="92" width="7" height="20" rx="2" fill="#7FC8F8"/>
+              <rect x="211" y="88" width="7" height="24" rx="2" fill="#FF9F8F"/>
+              <rect x="220" y="96" width="7" height="16" rx="2" fill="#C6E3A8"/>
+              <circle cx="237" cy="101" r="7" fill="#7BC96F"/>
+              <rect x="233" y="106" width="9" height="9" rx="2" fill="#E8B86E"/>
+            </g>
+
+            <!-- 床 -->
+            <g>
+              <rect x="100" y="176" width="13" height="92" rx="6" fill="#A9774A"/>
+              <rect x="100" y="204" width="156" height="64" rx="12" fill="#B9865A"/>
+              <rect x="106" y="196" width="144" height="30" rx="12" fill="#FFF6E8"/>
+              <rect x="112" y="198" width="40" height="22" rx="8" fill="#FFE0A6"/>
+              <rect x="150" y="200" width="96" height="32" rx="10" fill="#8FD6C6"/>
+              <rect x="150" y="200" width="96" height="9" rx="4" fill="#A8E3D6"/>
+              <g class="zone-clutter" data-zone="bed">
+                <g class="ci" data-min="1"><path d="M150 198 q28 -9 50 1 q22 8 42 0 l0 29 q-46 9 -92 0 z" fill="#FFB6C6"/></g>
+                <g class="ci" data-min="2"><rect x="112" y="190" width="40" height="20" rx="8" fill="#FFE0A6" transform="rotate(-9 132 200)"/></g>
+                <g class="ci" data-min="3"><path d="M178 192 l22 10 l-4 12 l-22 -8 z" fill="#9BD3FF"/></g>
+              </g>
+              <g class="spark" data-zone="bed">
+                <path d="M238 168 l2.6 6.4 l6.4 2.6 l-6.4 2.6 l-2.6 6.4 l-2.6 -6.4 l-6.4 -2.6 l6.4 -2.6 z" fill="#FFE070"/>
+                <path d="M112 176 l1.8 4.4 l4.4 1.8 l-4.4 1.8 l-1.8 4.4 l-1.8 -4.4 l-4.4 -1.8 l4.4 -1.8 z" fill="#FFF2A8"/>
+              </g>
+            </g>
+
+            <!-- 书桌 -->
+            <g>
+              <rect x="286" y="150" width="104" height="9" rx="4" fill="#B9865A"/>
+              <rect x="294" y="159" width="7" height="73" fill="#A9774A"/>
+              <rect x="372" y="159" width="7" height="73" fill="#A9774A"/>
+              <rect x="326" y="126" width="5" height="25" fill="#7A5334"/>
+              <path d="M316 126 h26 l-6 -14 h-14 z" fill="#FFD36E"/>
+              <rect x="294" y="138" width="26" height="6" rx="2" fill="#7FC8F8"/>
+              <rect x="296" y="132" width="22" height="6" rx="2" fill="#FF9F8F"/>
+              <g class="zone-clutter" data-zone="desk">
+                <g class="ci" data-min="1"><rect x="342" y="136" width="36" height="5" rx="2" fill="#C6E3A8" transform="rotate(12 360 138)"/></g>
+                <g class="ci" data-min="2"><rect x="300" y="142" width="32" height="4" rx="2" fill="#fff" transform="rotate(-6 316 144)"/></g>
+                <g class="ci" data-min="3"><rect x="352" y="128" width="16" height="22" rx="3" fill="#FFE070" transform="rotate(8 360 139)"/></g>
+                <g class="ci" data-min="3"><rect x="330" y="146" width="18" height="5" rx="2" fill="#FFC9D4" transform="rotate(-14 339 148)"/></g>
+              </g>
+              <g class="spark" data-zone="desk">
+                <path d="M306 112 l2.4 5.8 l5.8 2.4 l-5.8 2.4 l-2.4 5.8 l-2.4 -5.8 l-5.8 -2.4 l5.8 -2.4 z" fill="#FFE070"/>
+              </g>
+            </g>
+
+            <!-- 洗衣篮 -->
+            <g transform="translate(44,244)">
+              <path d="M0 12 l8 42 h36 l8 -42 z" fill="#E8B86E"/>
+              <rect x="1" y="5" width="50" height="10" rx="5" fill="#D9A24F"/>
+              <g class="zone-clutter" data-zone="floor">
+                <g class="ci" data-min="1"><path d="M10 9 q10 -13 23 -3 l0 7 l-23 0 z" fill="#FFC9D4"/></g>
+                <g class="ci" data-min="2"><path d="M34 7 q8 -11 18 -2 l0 9 l-18 0 z" fill="#9BD3FF"/></g>
+              </g>
+            </g>
+
+            <!-- 书包 -->
+            <g transform="translate(126,240)">
+              <rect x="0" y="10" width="48" height="50" rx="12" fill="#7FB7FF"/>
+              <rect x="4" y="0" width="40" height="16" rx="8" fill="#5E9BEA"/>
+              <rect x="14" y="27" width="20" height="14" rx="4" fill="#D7E9FF"/>
+              <path d="M24 12 v10" stroke="#B7D6FF" stroke-width="3" stroke-linecap="round"/>
+              <g class="zone-clutter" data-zone="bag">
+                <g class="ci" data-min="1"><rect x="8" y="2" width="14" height="9" rx="1.5" fill="#fff" transform="rotate(-12 15 6)"/></g>
+                <g class="ci" data-min="2"><rect x="26" y="0" width="14" height="9" rx="1.5" fill="#FFF2B8" transform="rotate(10 33 4)"/></g>
+                <g class="ci" data-min="3"><rect x="18" y="-5" width="12" height="8" rx="1.5" fill="#FFC9D4" transform="rotate(-4 24 -1)"/></g>
+              </g>
+            </g>
+
+            <!-- 玩具箱 -->
+            <g transform="translate(232,242)">
+              <rect x="0" y="12" width="86" height="46" rx="8" fill="#FF9F8F"/>
+              <rect x="0" y="5" width="86" height="16" rx="7" fill="#FF8168"/>
+              <rect x="33" y="26" width="20" height="9" rx="3" fill="#FFD36E"/>
+              <g class="zone-clutter" data-zone="toys">
+                <g class="ci" data-min="1"><circle cx="-8" cy="52" r="9" fill="#7FC8F8"/></g>
+                <g class="ci" data-min="2"><rect x="68" y="54" width="16" height="16" rx="3" fill="#C6E3A8" transform="rotate(14 76 62)"/></g>
+                <g class="ci" data-min="3"><circle cx="-22" cy="60" r="6" fill="#FFCF5C"/></g>
+              </g>
+              <g class="spark" data-zone="toys">
+                <path d="M14 -6 l2.2 5.4 l5.4 2.2 l-5.4 2.2 l-2.2 5.4 l-2.2 -5.4 l-5.4 -2.2 l5.4 -2.2 z" fill="#FFE070"/>
+              </g>
+            </g>
+
+            <!-- 地上的零散东西 -->
+            <g class="zone-clutter" data-zone="floor">
+              <g class="ci" data-min="1"><rect x="192" y="272" width="18" height="8" rx="3" fill="#FFC9D4" transform="rotate(-14 201 276)"/></g>
+              <g class="ci" data-min="2"><rect x="286" y="266" width="14" height="18" rx="2" fill="#FFF2B8" transform="rotate(10 293 275)"/></g>
+              <g class="ci" data-min="3"><rect x="106" y="274" width="20" height="6" rx="2" fill="#9FD6A8" transform="rotate(-8 116 277)"/></g>
+            </g>
+            <g class="spark" data-zone="floor">
+              <path d="M250 254 l2.4 5.8 l5.8 2.4 l-5.8 2.4 l-2.4 5.8 l-2.4 -5.8 l-5.8 -2.4 l5.8 -2.4 z" fill="#FFE070"/>
+              <path d="M150 288 l2 4.8 l4.8 2 l-4.8 2 l-2 4.8 l-2 -4.8 l-4.8 -2 l4.8 -2 z" fill="#FFF2A8"/>
+            </g>
+
+            <!-- 点击区域 -->
+            <g id="zoneHits">
+              <rect data-zone="floor" x="0" y="232" width="400" height="68" fill="transparent"/>
+              <rect data-zone="bed" x="88" y="158" width="178" height="120" fill="transparent"/>
+              <rect data-zone="wardrobe" x="10" y="48" width="104" height="182" fill="transparent"/>
+              <rect data-zone="desk" x="276" y="118" width="124" height="118" fill="transparent"/>
+              <rect data-zone="toys" x="196" y="232" width="132" height="68" fill="transparent"/>
+              <rect data-zone="bag" x="118" y="232" width="72" height="68" fill="transparent"/>
+            </g>
+          </svg>
+
+          <div class="room-pet" id="roomPet" aria-hidden="true"></div>
+          <div class="clean-badge" id="cleanBadge">✨ 整洁度 0%</div>
+        </div>
+      </div>
+
+      <div class="card pet-card">
+        <div class="pet-slot big" id="mainPet"></div>
+        <div class="pet-talk">
+          <div class="bubble" id="petBubble">早安！今天也一起收拾吧～</div>
+          <div class="mood-line"><span id="petMood">心情：开心</span><span id="petLevelTxt">团团 · 灰灰球</span></div>
+        </div>
+      </div>
+
+      <div class="card progress-card">
+        <div class="row-between"><b>今日收拾</b><span id="todayCount" class="count">0 / 0</span></div>
+        <div class="bar"><i id="todayBar"></i></div>
+        <p class="hint" id="todayHint">全部完成可以开宝箱！</p>
+        <button class="btn chest-btn hidden" id="btnChest">🎁 开今日宝箱</button>
+      </div>
+
+      <div class="card todo-card">
+        <div class="row-between"><b>今天要做</b><button class="link" id="btnAllTasks">全部任务 →</button></div>
+        <div id="homeTodo"></div>
+      </div>
+    </section>
+
+    <!-- 任务 -->
+    <section id="view-tasks" class="view">
+      <div class="view-head">
+        <h2>今日任务</h2>
+        <span class="sub" id="tasksSub">完成 0 / 0</span>
+      </div>
+      <div id="taskGroups"></div>
+      <p class="footnote">做完一项，请家长输入 4 位密码确认，确认后才算完成哦。</p>
+    </section>
+
+    <!-- 收藏 -->
+    <section id="view-collection" class="view">
+      <h2>我的小怪兽</h2>
+      <div class="card pet-grow">
+        <div class="pet-slot" id="collPet"></div>
+        <div class="grow-info">
+          <b id="collPetName">团团</b>
+          <div class="sub" id="collPetLevel">灰灰球 Lv.1</div>
+          <div class="bar thin"><i id="petBar"></i></div>
+          <div class="sub small" id="petNext">再完成 8 件事就会长大</div>
+        </div>
+      </div>
+      <h2>家具收藏 <span class="sub" id="collCount"></span></h2>
+      <div class="grid" id="collGrid"></div>
+      <p class="footnote">每完成一件家务，就有机会发现一件新家具。</p>
+    </section>
+
+    <!-- 奖励 -->
+    <section id="view-rewards" class="view">
+      <div class="card reward-hero">
+        <div class="sub">我的星星</div>
+        <div class="big-stars">⭐ <b id="rewardStars">0</b></div>
+        <p class="hint">收拾房间赚星星，找家长兑换下面的奖励。</p>
+      </div>
+      <h2>可兑换奖励</h2>
+      <div id="rewardList"></div>
+      <h2>兑换记录</h2>
+      <div id="redeemHistory" class="list"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="主导航">
+    <button class="tab active" data-tab="home"><span>🏠</span>小屋</button>
+    <button class="tab" data-tab="tasks"><span>📋</span>任务</button>
+    <button class="tab" data-tab="collection"><span>🧸</span>收藏</button>
+    <button class="tab" data-tab="rewards"><span>🎁</span>奖励</button>
+  </nav>
+</div>
+
+<!-- 通用弹窗 -->
+<div class="modal" id="eventModal" hidden>
+  <div class="modal-card" id="eventCard"></div>
+</div>
+
+<!-- 密码弹窗 -->
+<div class="modal" id="pinModal" hidden>
+  <div class="modal-card pin-card">
+    <h3 id="pinTitle">家长确认</h3>
+    <p class="sub" id="pinDesc"></p>
+    <div class="dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+    <div class="keypad" id="pinPad"></div>
+    <button class="link" id="pinCancel">取消</button>
+  </div>
+</div>
+
+<!-- 家长中心 -->
+<div class="sheet" id="settingsSheet" hidden>
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2>家长中心</h2>
+      <button class="icon-btn" id="closeSheet" aria-label="关闭">✕</button>
+    </div>
+
+    <details open>
+      <summary>家务设置</summary>
+      <p class="sub">勾选每天要做的家务，星星数可以按难度调整（1–3）。</p>
+      <div id="choreSettings"></div>
+    </details>
+
+    <details>
+      <summary>现实奖励</summary>
+      <p class="sub">孩子攒够星星后申请兑换，你在下方「兑换申请」里发放。</p>
+      <div id="rewardSettings"></div>
+      <div class="inline-form">
+        <input id="newRewardName" maxlength="16" placeholder="奖励名称，如：看一集动画">
+        <input id="newRewardCost" type="number" min="1" max="999" inputmode="numeric" placeholder="星星">
+        <button class="btn small primary" id="btnAddReward">添加</button>
+      </div>
+    </details>
+
+    <details>
+      <summary>兑换申请</summary>
+      <div id="redeemSettings"></div>
+    </details>
+
+    <details>
+      <summary>最近记录</summary>
+      <p class="sub">发现孩子没做好，可以撤销最近一条记录。</p>
+      <div id="historySettings"></div>
+    </details>
+
+    <details>
+      <summary>数据与安全</summary>
+      <div class="set-block">
+        <button class="btn" id="btnSetPin">重设家长密码</button>
+        <button class="btn" id="btnExport">导出备份</button>
+        <button class="btn" id="btnImport">导入备份</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+        <button class="btn danger" id="btnReset">清空所有数据</button>
+      </div>
+      <label class="set-field">孩子名字 <input id="kidNameInput" maxlength="8"></label>
+      <label class="set-row">
+        <span>音效</span>
+        <input type="checkbox" id="soundToggle" class="switch">
+      </label>
+      <p class="sub small">数据只保存在这台设备的浏览器里。换手机或清理浏览器前，请先导出备份。</p>
+    </details>
+  </div>
+</div>
+
+<!-- 首次引导 -->
+<div class="onboard" id="onboard" hidden>
+  <div class="onboard-card">
+    <div class="pet-slot big" id="onboardPet"></div>
+    <h2>整理小怪兽</h2>
+    <p class="onboard-sub">团团住在你的房间里。房间收拾干净，它就会变得漂漂亮亮！</p>
+    <ul class="rules">
+      <li>🏠 在真房间里做完一件家务，小屋里就干净一块</li>
+      <li>✅ 做完要请家长输入密码确认</li>
+      <li>⭐ 赚星星，兑换你想要的奖励</li>
+    </ul>
+    <div id="onboardNameStep">
+      <label class="field">你叫什么名字？<input id="kidName" maxlength="8" placeholder="小主人" autocomplete="off"></label>
+      <button class="btn primary wide" id="btnOnboardNext">下一步</button>
+    </div>
+    <div id="onboardPinStep" hidden>
+      <h3 class="pin-step-title" id="onboardPinTitle">设置家长密码</h3>
+      <p class="sub" id="onboardPinDesc">请家长设置 4 位数字密码，用来确认任务和打开家长中心。</p>
+      <div class="dots" id="onboardDots"><i></i><i></i><i></i><i></i></div>
+      <div class="keypad" id="onboardPad"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+<div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
