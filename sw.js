@@ -1,4 +1,4 @@
-const CACHE = 'tidy-monster-v1';
+const CACHE = 'tidy-monster-v2';
 const ASSETS = [
   './',
   './index.html',

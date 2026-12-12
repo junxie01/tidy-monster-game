@@ -228,16 +228,118 @@
     const r = done / active.length;
     return r >= 0.999 ? 'happy' : r >= 0.5 ? 'ok' : 'sad';
   }
-  function petHTML(level, mood) {
-    return `<div class="pet lvl-${level} mood-${mood}">
-      <div class="ear l"></div><div class="ear r"></div><div class="crown">👑</div>
-      <div class="body">
-        <div class="eye l"><i></i></div><div class="eye r"><i></i></div>
-        <div class="cheek l"></div><div class="cheek r"></div>
-        <div class="mouth"></div>
-      </div>
-      <div class="scarf"></div>
-    </div>`;
+  function petHTML(level, mood, uid = 'p') {
+    const u = uid;
+    const sparkle = 'M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z';
+    return `<svg class="pet lvl-${level} mood-${mood}" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <radialGradient id="${u}-fur" gradientUnits="userSpaceOnUse" cx="42" cy="30" r="88">
+          <stop offset="0" stop-color="#F8F4FF"/><stop offset=".38" stop-color="#DDD3FC"/>
+          <stop offset=".72" stop-color="#B4A5F1"/><stop offset="1" stop-color="#917FE2"/>
+        </radialGradient>
+        <radialGradient id="${u}-shade" gradientUnits="userSpaceOnUse" cx="60" cy="96" r="44">
+          <stop offset="0" stop-color="#5C46A8" stop-opacity=".26"/><stop offset=".6" stop-color="#5C46A8" stop-opacity=".08"/>
+          <stop offset="1" stop-color="#5C46A8" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="${u}-belly" cx=".5" cy=".4" r=".7">
+          <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFE8FF"/>
+        </radialGradient>
+        <radialGradient id="${u}-cheek" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#FFA9BE" stop-opacity=".95"/><stop offset="1" stop-color="#FFA9BE" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="${u}-iris" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6A5895"/><stop offset="1" stop-color="#33264F"/>
+        </linearGradient>
+        <linearGradient id="${u}-earin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFD0DC"/><stop offset="1" stop-color="#F79DB4"/>
+        </linearGradient>
+        <linearGradient id="${u}-scarf" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFA173"/><stop offset="1" stop-color="#EE6A3B"/>
+        </linearGradient>
+        <linearGradient id="${u}-crown" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFF3BC"/><stop offset=".55" stop-color="#FFD25C"/><stop offset="1" stop-color="#E7AB33"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="60" cy="110" rx="29" ry="4" fill="#B3A5DC" opacity=".32"/>
+      <g class="bob">
+        <g class="ear ear-l">
+          <ellipse cx="44" cy="24" rx="9.5" ry="17" fill="url(#${u}-fur)"/>
+          <ellipse cx="44" cy="25" rx="4.6" ry="10.5" fill="url(#${u}-earin)"/>
+        </g>
+        <g class="ear ear-r">
+          <ellipse cx="76" cy="24" rx="9.5" ry="17" fill="url(#${u}-fur)"/>
+          <ellipse cx="76" cy="25" rx="4.6" ry="10.5" fill="url(#${u}-earin)"/>
+        </g>
+        <g class="fur" fill="url(#${u}-fur)">
+          <circle cx="60" cy="28" r="16"/><circle cx="44" cy="32" r="13"/><circle cx="76" cy="32" r="13"/>
+          <circle cx="31" cy="46" r="14"/><circle cx="89" cy="46" r="14"/>
+          <circle cx="26" cy="63" r="13"/><circle cx="94" cy="63" r="13"/>
+          <circle cx="29" cy="78" r="13"/><circle cx="91" cy="78" r="13"/>
+          <circle cx="40" cy="88" r="13"/><circle cx="80" cy="88" r="13"/><circle cx="60" cy="90" r="14"/>
+          <ellipse cx="60" cy="64" rx="34" ry="33"/>
+        </g>
+        <ellipse cx="60" cy="72" rx="32" ry="30" fill="url(#${u}-shade)" opacity=".55"/>
+        <ellipse class="foot foot-l" cx="45" cy="101" rx="11" ry="6.5" fill="#9C89E7"/>
+        <ellipse class="foot foot-r" cx="75" cy="101" rx="11" ry="6.5" fill="#9C89E7"/>
+        <ellipse cx="42" cy="100" rx="3.4" ry="1.6" fill="#DCD2FB" opacity=".8"/>
+        <ellipse cx="72" cy="100" rx="3.4" ry="1.6" fill="#DCD2FB" opacity=".8"/>
+        <g class="arm-wave">
+          <path d="M95 68 C103 62 109 57 110 52" fill="none" stroke="#7E6CCB" stroke-opacity=".28" stroke-width="10.5" stroke-linecap="round"/>
+          <path d="M95 68 C103 62 109 57 110 52" fill="none" stroke="url(#${u}-fur)" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="111" cy="49" r="6.2" fill="url(#${u}-fur)" stroke="#7E6CCB" stroke-opacity=".28" stroke-width="1.3"/>
+          <circle cx="109" cy="46.6" r="1.8" fill="#EFE9FF" opacity=".85"/>
+        </g>
+        <ellipse cx="60" cy="80" rx="18" ry="11" fill="url(#${u}-belly)" opacity=".85"/>
+        <g class="face">
+          <g class="eyes">
+            <ellipse cx="46" cy="57" rx="10" ry="11.5" fill="#fff"/>
+            <ellipse cx="74" cy="57" rx="10" ry="11.5" fill="#fff"/>
+            <ellipse cx="47.5" cy="59.5" rx="7" ry="8.2" fill="url(#${u}-iris)"/>
+            <ellipse cx="75.5" cy="59.5" rx="7" ry="8.2" fill="url(#${u}-iris)"/>
+            <circle cx="47.5" cy="60.5" r="3.4" fill="#241B3C"/>
+            <circle cx="75.5" cy="60.5" r="3.4" fill="#241B3C"/>
+            <circle cx="44.6" cy="55.6" r="3" fill="#fff"/>
+            <circle cx="72.6" cy="55.6" r="3" fill="#fff"/>
+            <circle cx="50.2" cy="63.4" r="1.3" fill="#fff" opacity=".85"/>
+            <circle cx="78.2" cy="63.4" r="1.3" fill="#fff" opacity=".85"/>
+          </g>
+          <path class="brow brow-l" d="M37 43.5 Q43 40.5 49 43.5" fill="none" stroke="#8C7BCF" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="brow brow-r" d="M71 43.5 Q77 40.5 83 43.5" fill="none" stroke="#8C7BCF" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="33" cy="70" rx="8.5" ry="5" fill="url(#${u}-cheek)"/>
+          <ellipse cx="87" cy="70" rx="8.5" ry="5" fill="url(#${u}-cheek)"/>
+          <g class="m-happy">
+            <path d="M52 72.5 C55.5 81.5 64.5 81.5 68 72.5 Z" fill="#5A4176"/>
+            <ellipse cx="60" cy="77.4" rx="3.8" ry="2.2" fill="#FFA2B7"/>
+            <path d="M54.6 73.2 L57 76.6 L58.6 73.6 Z" fill="#fff"/>
+          </g>
+          <path class="m-ok" d="M54 74.5 Q60 80.5 66 74.5" fill="none" stroke="#5A4176" stroke-width="3" stroke-linecap="round"/>
+          <path class="m-sad" d="M54 79 Q60 73 66 79" fill="none" stroke="#5A4176" stroke-width="3" stroke-linecap="round"/>
+          <path class="tear" d="M81 66 Q86 72 82.4 75 Q77.6 73.4 81 66 Z" fill="#93D2FF" opacity=".9"/>
+        </g>
+        <g class="scarf">
+          <path d="M33 83 Q60 92.5 87 83 L87 91 Q60 100.5 33 91 Z" fill="url(#${u}-scarf)"/>
+          <path d="M84 90 q11 3 9 14 q-2.5 4 -7 2.4 q.5 -8 -5.5 -11 z" fill="#E45E33"/>
+          <path d="M39 87 Q60 95 81 87" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="3 3.4" stroke-linecap="round"/>
+        </g>
+        <g class="sprout">
+          <path d="M60 13 C57.5 8 60 3.5 64.5 5" fill="none" stroke="#7FCC87" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M64.5 5 q6.5 -1.5 6.5 -6.5 q-7.5 -.5 -6.5 6.5 z" fill="#92D99C"/>
+          <path d="M60.8 8.4 q-6.5 -1.5 -6.5 -6.5 q7.5 -.5 6.5 6.5 z" fill="#6FBF7B"/>
+        </g>
+        <g class="crown">
+          <path d="M44 17 L47 5 L54 11 L60 3 L66 11 L73 5 L76 17 Z" fill="url(#${u}-crown)" stroke="#DFA62E" stroke-width="1.2" stroke-linejoin="round"/>
+          <rect x="43.5" y="14.5" width="33" height="4.5" rx="2.2" fill="#F2BE48"/>
+          <circle cx="47" cy="5" r="2.2" fill="#FFF6D4"/>
+          <circle cx="60" cy="3" r="2.6" fill="#FFF6D4"/>
+          <circle cx="73" cy="5" r="2.2" fill="#FFF6D4"/>
+        </g>
+        <g class="sparkles">
+          <g transform="translate(15 35) scale(1.05)"><path class="tw" d="${sparkle}" fill="#FFD66B"/></g>
+          <g transform="translate(12 90) scale(.9)"><path class="tw" d="${sparkle}" fill="#FFB36B"/></g>
+          <g transform="translate(101 94) scale(.95)"><path class="tw" d="${sparkle}" fill="#FFD66B"/></g>
+        </g>
+      </g>
+    </svg>`;
   }
   function moodLine(mood) {
     const lines = MOOD_LINES[mood] || MOOD_LINES.ok;
@@ -292,7 +394,7 @@
     $('#cleanBadge').textContent = `✨ 整洁度 ${cleanliness()}%`;
     const lv = petLevel();
     const mood = moodNow();
-    $('#roomPet').innerHTML = petHTML(lv, mood);
+    $('#roomPet').innerHTML = petHTML(lv, mood, 'room');
   }
 
   /* ================= 渲染：小屋 ================= */
@@ -311,7 +413,7 @@
   function renderHome() {
     const lv = petLevel();
     const mood = moodNow();
-    $('#mainPet').innerHTML = petHTML(lv, mood);
+    $('#mainPet').innerHTML = petHTML(lv, mood, 'main');
     $('#petMood').textContent = `心情：${mood === 'happy' ? '超开心' : mood === 'ok' ? '还不错' : '有点失落'}`;
     $('#petLevelTxt').textContent = `团团 · ${LEVELS[lv].name}`;
     if (Date.now() >= sayUntil) {
@@ -393,7 +495,7 @@
   function renderCollection() {
     const lv = petLevel();
     const mood = moodNow();
-    $('#collPet').innerHTML = petHTML(lv, mood);
+    $('#collPet').innerHTML = petHTML(lv, mood, 'coll');
     $('#collPetName').textContent = s.kid ? `${s.kid}的团团` : '团团';
     $('#collPetLevel').textContent = `${LEVELS[lv].name} Lv.${lv + 1}`;
     const next = LEVELS[lv + 1];
@@ -939,7 +1041,7 @@
 
   function showOnboarding() {
     $('#onboard').hidden = false;
-    $('#onboardPet').innerHTML = petHTML(0, 'happy');
+    $('#onboardPet').innerHTML = petHTML(0, 'happy', 'onb');
     $('#onboardNameStep').hidden = false;
     $('#onboardPinStep').hidden = true;
     $('#kidName').value = '';
